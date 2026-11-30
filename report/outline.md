@@ -6,6 +6,8 @@
 
 Page budget: about 2 pages with 2 figures and 2 small tables. Approximate allocations are given per section.
 
+**Main figure (Figure 1):** `results/compare_benchmark.png`. It shows all three approaches (exact, greedy, LP) on the same graphs, with runtime and solution quality side by side.
+
 ---
 
 ## 1. Introduction (~0.25 page)
@@ -31,6 +33,7 @@ Page budget: about 2 pages with 2 figures and 2 small tables. Approximate alloca
 ## 3. Experimental setup (~0.25 page)
 
 - **CNAM k-cluster benchmark:** 90 random graphs, n = 40–160, densities 25/50/75%, k ∈ {n/4, n/2, 3n/4}. That is 270 problems with published optimal edge counts, cross-checked against our branch and bound.
+- **Size sweep (for Figure 1):** one graph per size, n = 10–160 at k = n/2. For n < 40 and 40 < n < 80, these are the first n vertices of a benchmark graph; otherwise they are full benchmark graphs. The exact optimum comes from branch and bound up to n ≈ 42–50 and from the published values for the full graphs.
 - **Planted clique:** G(100, p) with a planted k-clique. p ∈ {0.05, 0.1, 0.25, 0.5}, k = 5–30, 5 seeds. The optimum is C(k, 2) and the vertices are known.
 - **Metrics:**
   - Ratio to optimum
@@ -41,18 +44,24 @@ Page budget: about 2 pages with 2 figures and 2 small tables. Approximate alloca
 
 ## 4. Results (~0.8 page)
 
-### 4.1 Exact methods hit a wall at n ≈ 40–50
+### 4.1 Exact vs. approximate on the same graphs (Figure 1, main figure)
 
-- Small table, or one sentence: naive n = 26, incremental n = 30, branch and bound n = 50 / 42 / 40 at 25 / 50 / 75% density.
-- Point: pruning buys far more than faster counting. Branch and bound is about 500× faster than incremental brute force at n = 30. Still, nothing reaches the benchmark sizes, which motivates the heuristics.
-- (Optional figure if space allows: `results/compare_benchmark.png`, which shows all four methods on the same graphs, runtime and ratio side by side. It could replace Figure 1 plus the runtime table if space is tight.)
+- **Figure 1:** `results/compare_benchmark.png`, at 50% density with k = n/2.
+  - Left panel: runtime against n on a log scale, for brute force, branch and bound, greedy and LP + top-k.
+  - Right panel: edges found ÷ exact optimum, for greedy and LP + top-k.
+- **Exact methods hit a wall.** Brute force times out at n = 32 and branch and bound at n = 44. Pruning buys far more than faster counting (about 500× at n = 30), but neither reaches the benchmark sizes.
+- **Greedy dominates the LP on both axes, at every n.**
+  - Runtime from n = 10 to 160: greedy 5 µs → 0.7 ms, LP 0.6 ms → 0.46 s.
+  - Mean ratio: greedy 0.995 (exact on 12 of 22 graphs, worst 0.962), LP 0.945 (worst 0.885).
+- The LP beats the exact methods on speed only past about n = 20.
+- Caption note: the shaded band (n = 44–78) has no known optimum, because those graphs are cut-down versions of larger ones and branch and bound can't solve them.
 
-### 4.2 Greedy is near-optimal; LP rounding is not (Figure 1)
+### 4.2 The pattern holds across all 270 benchmark problems (table)
 
-- **Figure 1:** `results/lp_benchmark_ratio.png`, ratio to optimum by density and k for the three methods.
+- Figure 1 shows one graph per size at one density and k. This table backs the claim across the whole benchmark.
 - **Table:** mean ratio 0.990 (greedy), 0.922 (LP + top-k), 0.853 (randomized). Greedy wins on all 270 problems, is exact on 44, and is within 1% on 186.
-- The gap is largest at k = n/4 and at 25% density, as the brief predicted.
-- Runtime: greedy 1.2 ms versus 2.0 s for the LP solve at n = 160.
+- Break the table down by k: the gap is largest at k = n/4 and at 25% density, as the brief predicted, which Figure 1 (k = n/2 only) doesn't show.
+- (Optional, if space allows: `results/lp_benchmark_ratio.png` shows the same breakdown as a figure.)
 
 ### 4.3 Why: the LP is uniform
 
@@ -94,5 +103,5 @@ Page budget: about 2 pages with 2 figures and 2 small tables. Approximate alloca
 
 1. **Adversarial example:** build it (a short, striking result for §5) or cite greedy's worst case only? It's the one planned experiment not done.
 2. **Local search:** add it as a fourth method, or leave it out? Greedy is already at 0.99, so the gain may be small.
-3. **The third figure slot:** `compare_benchmark.png` (all four methods on the same graphs), the exact-only runtime plot, or a table only?
+3. ~~Main figure~~ **Decided:** `compare_benchmark.png` is Figure 1. The planted-clique figure is Figure 2. The 270-problem breakdown is a table.
 4. **Real-world graphs:** still waiting on David's recommendation.

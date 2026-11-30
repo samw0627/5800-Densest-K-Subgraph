@@ -91,9 +91,9 @@ A small hand-built graph where greedy peeling fails: a dense cluster of moderate
 - Ask David whether he recommends additional datasets, especially real-world graphs.
 - Build the adversarial example? It would show greedy's O(n/k) worst case, which the benchmarks never trigger.
 - Add local search as a fourth method? Greedy is already at 0.99 on the benchmarks, so the gain may be small.
-- For the paper's third figure slot: the exact-method runtime plot, or a table only?
 
 Resolved:
 
 - **Third algorithm:** LP relaxation + rounding.
+- **Main figure:** `results/compare_benchmark.png` (exact, greedy and LP on the same graphs) is Figure 1 of the report.
 - **Language:** Python. Pruning (branch and bound) took exact search from n ≈ 30 to n ≈ 50 without needing a faster language.
