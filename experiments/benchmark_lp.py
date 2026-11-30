@@ -26,7 +26,7 @@ Outputs (results/):
     lp_benchmark_cnam.csv
     lp_benchmark_planted.csv
     lp_benchmark_ratio.png      ratio to optimum, CNAM, one panel per density
-    lp_benchmark_planted.png    recovery rate of the planted clique, one panel per p
+    lp_benchmark_planted.png    LP tightness and optimal-set rate, planted clique, one panel per p
 """
 
 from __future__ import annotations
@@ -149,11 +149,17 @@ def bench_planted(trials: int, quick: bool) -> list[dict]:
                 row = {"n": n, "p": p, "k": k, "seed": seed, "m": g.m, "optimum": opt,
                        "lp_topk_recovered": int(set(r.pop("_topk_set")) == cl),
                        "greedy_recovered": int(set(r.pop("_greedy_set")) == cl), **r}
+                row["lp_tight"] = int(abs(r["lp_value"] - opt) < 1e-6)
+                row["lp_topk_optimal"] = int(r["lp_topk"] == opt)
+                row["greedy_optimal"] = int(r["greedy"] == opt)
+                # Value of the uniform LP solution x = k/n; the LP is tight roughly when this is < C(k, 2).
+                row["uniform_value"] = round(g.m * k / n, 4)
                 rows.append(row)
             sub = [x for x in rows if x["p"] == p and x["k"] == k]
             print(f"planted p={p:<4} k={k:2d}  topk recovered {sum(x['lp_topk_recovered'] for x in sub)}/{len(sub)}  "
                   f"greedy recovered {sum(x['greedy_recovered'] for x in sub)}/{len(sub)}  "
-                  f"uniform LP {sum(x['lp_uniform'] for x in sub)}/{len(sub)}", flush=True)
+                  f"uniform LP {sum(x['lp_uniform'] for x in sub)}/{len(sub)}  "
+                  f"LP tight {sum(x['lp_tight'] for x in sub)}/{len(sub)}", flush=True)
     return rows
 
 
@@ -194,6 +200,17 @@ def summarize(cnam: list[dict], planted: list[dict]) -> None:
     print(f"uniform LP solutions: {sum(r['lp_uniform'] for r in cnam)}/{len(cnam)}")
     if planted:
         print(f"planted: uniform LP solutions {sum(r['lp_uniform'] for r in planted)}/{len(planted)}")
+        print("\nPlanted: per (p, k), counts out of seeds")
+        print(f"{'p':>5} {'k':>3} {'p*n':>4} {'LP tight':>8} {'topk opt':>8} {'topk rec':>8} "
+              f"{'greedy opt':>10} {'greedy rec':>10} {'uniform/opt':>11}")
+        groups = defaultdict(list)
+        for r in planted:
+            groups[(r["p"], r["k"])].append(r)
+        for (p, k), rs in sorted(groups.items()):
+            c = lambda key: f"{sum(x[key] for x in rs)}/{len(rs)}"  # noqa: E731
+            u = sum(x["uniform_value"] / x["optimum"] for x in rs) / len(rs)
+            print(f"{p:>5} {k:>3} {p * rs[0]['n']:>4.0f} {c('lp_tight'):>8} {c('lp_topk_optimal'):>8} "
+                  f"{c('lp_topk_recovered'):>8} {c('greedy_optimal'):>10} {c('greedy_recovered'):>10} {u:>11.2f}")
 
 
 # Reference categorical slots 1-3 (validated all-pairs, light mode) and neutrals.
@@ -258,18 +275,27 @@ def plot(cnam: list[dict], planted: list[dict]) -> None:
     axes = list(axes) if len(ps) > 1 else [axes]
     for ax, p in zip(axes, ps):
         ks = sorted({r["k"] for r in planted if r["p"] == p})
-        for key, col in (("lp_topk_recovered", "lp_topk"), ("greedy_recovered", "greedy")):
-            ys = [sum(r[key] for r in planted if r["p"] == p and r["k"] == k)
-                  / len([r for r in planted if r["p"] == p and r["k"] == k]) for k in ks]
-            ax.plot(ks, ys, color=COLORS[col], lw=2, marker=MARKERS[col], ms=8,
-                    markeredgecolor=SURFACE, markeredgewidth=1.5, label=LABELS[col])
-        _style(ax, f"p = {p}", "planted clique size k", "Fraction recovered" if p == ps[0] else "")
+        def frac(key):
+            return [sum(r[key] for r in planted if r["p"] == p and r["k"] == k)
+                    / len([r for r in planted if r["p"] == p and r["k"] == k]) for k in ks]
+        for key, label in (("greedy_optimal", "Greedy found an optimal k-set"),
+                           ("lp_topk_optimal", "LP + top-k found an optimal k-set")):
+            col = "greedy" if key.startswith("greedy") else "lp_topk"
+            ax.plot(ks, frac(key), color=COLORS[col], lw=2, marker=MARKERS[col], ms=8,
+                    markeredgecolor=SURFACE, markeredgewidth=1.5, label=label, zorder=2)
+        # Often coincides with the top-k line, so draw it on top as dashed with hollow markers.
+        ax.plot(ks, frac("lp_tight"), color=COLORS["lp_rand_best"], lw=2, ls=(0, (4, 3)), marker="s", ms=12,
+                markerfacecolor="none", markeredgecolor=COLORS["lp_rand_best"], markeredgewidth=2,
+                label="LP bound tight (LP value = optimum)", zorder=3)
+        _style(ax, f"p = {p}", "planted clique size k", "Fraction of 5 seeds" if p == ps[0] else "")
         ax.set_ylim(-0.04, 1.04)
-        ax.axvline(100 ** 0.5, color=AXIS, lw=1, ls=":")
+        pn = p * planted[0]["n"]
+        if ks[0] <= pn <= ks[-1]:
+            ax.axvline(pn, color=AXIS, lw=1, ls=":")
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=2, frameon=False, fontsize=9, labelcolor=INK,
+    fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, fontsize=9, labelcolor=INK,
                bbox_to_anchor=(0.5, 1.0))
-    fig.suptitle("Planted clique, n = 100: how often the exact clique is returned (dotted line: k = √n)",
+    fig.suptitle("Planted clique, n = 100: LP tightness and optimal solutions found (dotted line: k = p·n)",
                  x=0.01, y=1.08, ha="left", color=INK, fontsize=11)
     fig.tight_layout()
     fig.savefig(RESULTS / "lp_benchmark_planted.png", dpi=160, bbox_inches="tight", facecolor=SURFACE)

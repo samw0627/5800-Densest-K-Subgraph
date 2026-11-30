@@ -53,11 +53,46 @@ Every result was checked: rounded value ≤ optimum ≤ LP value.
 
 ### Planted clique: how often the exact clique is returned
 
-![Planted recovery](lp_benchmark_planted.png)
+### Planted clique
 
-- **Sparse background (p ≤ 0.1), large enough k (k ≥ 10 at p = 0.05, k ≥ 15 at p = 0.1):** the LP solution is integral and equals the clique, so the LP finds it *and* certifies it optimal.
-- **p = 0.5:** the LP is uniform on every instance and never recovers the clique. Greedy recovers it for every k ≥ 20.
-- **p = 0.25:** the LP only recovers the clique at k ≥ 25.
+Three things are measured for each graph:
+
+- **LP tight:** the LP value equals C(k, 2). Then the LP solution is exactly the clique (x = 1 on it, 0 elsewhere), so the LP both finds the optimum and *proves* it optimal, with no ground truth needed.
+- **Found an optimal k-set:** the method returned some k-set with C(k, 2) edges, i.e. some k-clique.
+- **Recovered:** the method returned exactly the planted vertex set. This is stricter. When k is small and the background is dense, random edges can form *another* k-clique, and returning it is optimal but does not count as recovery. That happened for greedy in 7 cases, all at k = 5 (2 at p = 0.25, 5 at p = 0.5). LP + top-k had none. Both counts are in `lp_benchmark_planted.csv`.
+
+![Planted clique](lp_benchmark_planted.png)
+
+#### When the LP is tight
+
+The LP is effectively choosing between concentrating on the clique (worth C(k, 2)) and spreading evenly with x = k/n (worth m·k/n). Roughly, the clique wins when k > p·n, the expected background degree. "Even spread ÷ optimum" below is m·k/n ÷ C(k, 2); the LP is tight when it is below 1.
+
+| p | k | p·n | LP tight | Even spread ÷ optimum | LP + top-k optimal | Greedy optimal |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.05 | 5 | 5 | 0/5 | 1.24 | 0/5 | 5/5 |
+| 0.05 | 10–30 | 5 | **5/5** | 0.44–0.64 | 5/5 | 5/5 |
+| 0.1 | 5 | 10 | 0/5 | 2.40 | 0/5 | 2/5 |
+| 0.1 | 10 | 10 | 0/5 | 1.16 | 0/5 | 5/5 |
+| 0.1 | 15–30 | 10 | **5/5** | 0.61–0.84 | 5/5 | 5/5 |
+| 0.25 | 5 | 25 | 0/5 | 6.21 | 0/5 | 2/5 |
+| 0.25 | 10 | 25 | 0/5 | 2.82 | 0/5 | 4/5 |
+| 0.25 | 15–20 | 25 | 0/5 | 1.45–1.84 | 0/5 | 5/5 |
+| 0.25 | 25 | 25 | 0/5 | 1.21 | 4/5 | 5/5 |
+| 0.25 | 30 | 25 | 0/5 | 1.08 | 5/5 | 5/5 |
+| 0.5 | 5 | 50 | 0/5 | 12.46 | 0/5 | 5/5 |
+| 0.5 | 10 | 50 | 0/5 | 5.61 | 0/5 | 0/5 |
+| 0.5 | 15 | 50 | 0/5 | 3.62 | 0/5 | 2/5 |
+| 0.5 | 20–30 | 50 | 0/5 | 1.87–2.72 | 0/5 | 5/5 |
+
+The rule matches all 24 (p, k) groups: the LP is tight in every group where the even spread is worth less than the clique, and in no group where it is worth more. This is an empirical pattern, not a proof, since the even spread isn't the only fractional solution available to the LP.
+
+**Correction to an earlier reading.** At p = 0.25 with k = 25 and 30, LP + top-k does return the clique, but the LP is *not* tight there: its value is the even-spread value. The clique wins only because its vertices have k − 1 extra neighbours, and degree is the tie-break. That success belongs to the degree heuristic, not the LP, the same as on the CNAM graphs.
+
+**Takeaways:**
+
+- The LP is exact, and certifies optimality, only when the planted clique is much denser than the background (k ≳ p·n).
+- Everywhere else it returns the even-spread bound m·k/n, and any good rounding comes from the degree tie-break.
+- Greedy finds an optimal set in every case where the LP is tight, and in many more. The LP's only advantage is the certificate.
 
 ## Why: the LP is almost always uniform
 
@@ -66,7 +101,7 @@ On **255 of 270** CNAM problems the solver returned x_v = k/n for every vertex, 
 1. **The LP carries no information about which vertices to pick.** Top-k rounding is decided entirely by the tie-break, so "LP + top-k" is really "the k highest-degree vertices". Randomized rounding becomes a uniform random k-set, which is why it does worst.
 2. **The upper bound is weak.** LP value ÷ optimum is 1.15–3.3, and is worst at small k. So rounded ÷ LP, the ratio you can certify without knowing the optimum, badly underestimates the real quality: for example 484 ÷ 1590 ≈ 0.30 on `kcluster160_050_40_3`, against a true ratio of 0.88.
 
-The LP is only informative when the dense part stands out sharply from a sparse background, as with the planted clique at p ≤ 0.1. There it is exact.
+The LP is only informative when the dense part stands out sharply from its background (planted clique with k ≳ p·n). There it is exact and certifies optimality.
 
 ## Reproduce
 
