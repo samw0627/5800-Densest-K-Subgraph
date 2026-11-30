@@ -59,6 +59,27 @@ None of them reaches the full benchmark sizes (n = 80–160).
 - **Greedy** finds an optimal set wherever the LP is tight, and also in most cases where it isn't (for example every k ≥ 20 at p = 0.5).
 - **The planted set isn't always the unique optimum.** At k = 5, greedy returned a different optimal 5-clique 7 times.
 
+### 5. All four methods on the same graphs
+
+`experiments/benchmark_compare.py` runs greedy and LP + top-k on the graph sequence from the exact benchmark (n = 10–160, k = n/2). The brute-force and branch-and-bound times are reused from `exact_benchmark.csv`. The exact optimum comes from branch and bound for n ≤ 42–50 (depending on density) and from the published values for the full graphs. There is no known optimum for the induced subgraphs in between.
+
+![Exact vs approximate](compare_benchmark.png)
+
+| | 25% | 50% | 75% |
+|---|---:|---:|---:|
+| Graphs with a known optimum | 26 | 22 | 21 |
+| Greedy: exact / worst / mean ratio | 12 / 0.962 / 0.990 | 12 / 0.962 / 0.995 | 10 / 0.976 / 0.995 |
+| LP + top-k: exact / worst / mean ratio | 6 / 0.843 / 0.928 | 3 / 0.885 / 0.945 | 3 / 0.926 / 0.961 |
+| Branch and bound slower than the LP from n = | 24 | 22 | 20 |
+
+At 50% density:
+- **Greedy** goes from 5 µs at n = 10 to 0.7 ms at n = 160.
+- **LP + top-k** goes from 0.6 ms to 0.46 s.
+- **Branch and bound** goes from 47 µs to 26 s at n = 42, and times out at n = 44.
+- **Brute force** times out at n = 32.
+
+Greedy is the fastest method at every n and is also more accurate than the LP. The LP is only "fast" compared with the exact methods once n > 20.
+
 ## Not done yet (from `PROJECT_BRIEF.md`)
 
 - Adversarial example where greedy peeling fails

@@ -45,7 +45,7 @@ Page budget: about 2 pages with 2 figures and 2 small tables. Approximate alloca
 
 - Small table, or one sentence: naive n = 26, incremental n = 30, branch and bound n = 50 / 42 / 40 at 25 / 50 / 75% density.
 - Point: pruning buys far more than faster counting. Branch and bound is about 500× faster than incremental brute force at n = 30. Still, nothing reaches the benchmark sizes, which motivates the heuristics.
-- (Optional figure if space allows: `results/exact_benchmark_runtime.png`.)
+- (Optional figure if space allows: `results/compare_benchmark.png`, which shows all four methods on the same graphs, runtime and ratio side by side. It could replace Figure 1 plus the runtime table if space is tight.)
 
 ### 4.2 Greedy is near-optimal; LP rounding is not (Figure 1)
 
@@ -94,5 +94,5 @@ Page budget: about 2 pages with 2 figures and 2 small tables. Approximate alloca
 
 1. **Adversarial example:** build it (a short, striking result for §5) or cite greedy's worst case only? It's the one planned experiment not done.
 2. **Local search:** add it as a fourth method, or leave it out? Greedy is already at 0.99, so the gain may be small.
-3. **The third figure slot:** exact-method runtime plot, or a table only?
+3. **The third figure slot:** `compare_benchmark.png` (all four methods on the same graphs), the exact-only runtime plot, or a table only?
 4. **Real-world graphs:** still waiting on David's recommendation.

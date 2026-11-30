@@ -1,0 +1,121 @@
+density,n,k,m,source,optimum,optimum_source,greedy_edges,greedy_seconds,lp_topk_edges,lp_topk_seconds,bruteforce_status,bruteforce_seconds,bnb_status,bnb_seconds
+25%,10,5,8,PB1_d025.txt first 10 vertices,7,branch and bound,7,3.7541e-06,7,0.000604204,not run,,ok,0.000027
+25%,12,6,10,PB1_d025.txt first 12 vertices,8,branch and bound,8,4.15246e-06,8,0.000520336,not run,,ok,0.000046
+25%,14,7,13,PB1_d025.txt first 14 vertices,10,branch and bound,10,5.4217e-06,10,0.000556158,not run,,ok,0.000063
+25%,16,8,15,PB1_d025.txt first 16 vertices,11,branch and bound,11,6.60758e-06,11,0.000523221,not run,,ok,0.000078
+25%,18,9,18,PB1_d025.txt first 18 vertices,13,branch and bound,13,9.45246e-06,13,0.000573195,not run,,ok,0.000112
+25%,20,10,28,PB1_d025.txt first 20 vertices,15,branch and bound,15,9.52918e-06,15,0.000610688,not run,,ok,0.000427
+25%,22,11,34,PB1_d025.txt first 22 vertices,19,branch and bound,19,1.16942e-05,18,0.000679107,not run,,ok,0.000443
+25%,24,12,44,PB1_d025.txt first 24 vertices,23,branch and bound,23,1.25534e-05,21,0.000809307,not run,,ok,0.001017
+25%,26,13,54,PB1_d025.txt first 26 vertices,26,branch and bound,25,1.43108e-05,22,0.000964406,not run,,ok,0.002256
+25%,28,14,72,PB1_d025.txt first 28 vertices,34,branch and bound,34,1.69075e-05,30,0.00104195,not run,,ok,0.003214
+25%,30,15,84,PB1_d025.txt first 30 vertices,38,branch and bound,37,1.87193e-05,34,0.00123386,not run,,ok,0.014050
+25%,32,16,103,PB1_d025.txt first 32 vertices,44,branch and bound,43,2.21886e-05,41,0.00137387,not run,,ok,0.045348
+25%,34,17,124,PB1_d025.txt first 34 vertices,53,branch and bound,51,2.48716e-05,47,0.00175252,not run,,ok,0.068568
+25%,36,18,133,PB1_d025.txt first 36 vertices,57,branch and bound,57,3.36682e-05,51,0.0018762,not run,,ok,0.136739
+25%,38,19,158,PB1_d025.txt first 38 vertices,67,branch and bound,67,3.11883e-05,63,0.00211808,not run,,ok,0.258663
+25%,40,20,183,PB1_d025.txt,77,branch and bound,77,3.35825e-05,76,0.00231135,not run,,ok,0.408669
+25%,42,21,223,ALEA1n80_d025_method2.txt first 42 vertices,83,branch and bound,81,4.10099e-05,70,0.00308857,not run,,ok,4.196682
+25%,44,22,247,ALEA1n80_d025_method2.txt first 44 vertices,89,branch and bound,88,4.39483e-05,76,0.00313663,not run,,ok,14.153671
+25%,46,23,268,ALEA1n80_d025_method2.txt first 46 vertices,97,branch and bound,96,4.71824e-05,86,0.00333844,not run,,ok,25.762497
+25%,48,24,300,ALEA1n80_d025_method2.txt first 48 vertices,109,branch and bound,106,5.03308e-05,98,0.00411364,not run,,ok,38.506505
+25%,50,25,323,ALEA1n80_d025_method2.txt first 50 vertices,119,branch and bound,115,5.5835e-05,108,0.00471108,not run,,ok,51.375748
+25%,52,26,347,ALEA1n80_d025_method2.txt first 52 vertices,,,125,5.79307e-05,115,0.00461395,not run,,infeasible,
+25%,54,27,374,ALEA1n80_d025_method2.txt first 54 vertices,,,139,6.27456e-05,126,0.00541016,not run,,skipped,
+25%,56,28,398,ALEA1n80_d025_method2.txt first 56 vertices,,,144,6.68384e-05,134,0.00574351,not run,,skipped,
+25%,58,29,420,ALEA1n80_d025_method2.txt first 58 vertices,,,154,6.95324e-05,143,0.00598147,not run,,skipped,
+25%,60,30,443,ALEA1n80_d025_method2.txt first 60 vertices,,,162,7.41383e-05,148,0.00674633,not run,,skipped,
+25%,62,31,482,ALEA1n80_d025_method2.txt first 62 vertices,,,173,7.66242e-05,154,0.00770163,not run,,skipped,
+25%,64,32,511,ALEA1n80_d025_method2.txt first 64 vertices,,,187,8.2454e-05,163,0.00869867,not run,,skipped,
+25%,66,33,538,ALEA1n80_d025_method2.txt first 66 vertices,,,197,8.51291e-05,171,0.00923756,not run,,skipped,
+25%,68,34,574,ALEA1n80_d025_method2.txt first 68 vertices,,,206,9.16491e-05,182,0.0105297,not run,,skipped,
+25%,70,35,612,ALEA1n80_d025_method2.txt first 70 vertices,,,224,9.55791e-05,197,0.0113379,not run,,skipped,
+25%,72,36,650,ALEA1n80_d025_method2.txt first 72 vertices,,,234,0.000105641,211,0.0120394,not run,,skipped,
+25%,74,37,675,ALEA1n80_d025_method2.txt first 74 vertices,,,244,0.000107726,222,0.0123691,not run,,skipped,
+25%,76,38,709,ALEA1n80_d025_method2.txt first 76 vertices,,,253,0.000114605,227,0.0156126,not run,,skipped,
+25%,78,39,748,ALEA1n80_d025_method2.txt first 78 vertices,,,267,0.000127494,230,0.0178713,not run,,skipped,
+25%,80,40,788,ALEA1n80_d025_method2.txt,280,published (optima.csv),278,0.000134241,249,0.0166872,not run,,skipped,
+25%,100,50,1211,ALEA1n100_d025_method2.txt,417,published (optima.csv),415,0.000196273,394,0.0345634,not run,,skipped,
+25%,120,60,1785,PB1_n120_d025.txt,600,published (optima.csv),595,0.000283573,546,0.041966,not run,,skipped,
+25%,140,70,2433,PB1_n140_d025.txt,806,published (optima.csv),803,0.000368948,750,0.0798643,not run,,skipped,
+25%,160,80,3180,PB1_n160_d025.txt,1047,published (optima.csv),1041,0.000481623,987,0.137511,not run,,skipped,
+50%,10,5,21,PB1_d05.txt first 10 vertices,9,branch and bound,9,4.70512e-06,9,0.0005856,ok,0.000077,ok,0.000047
+50%,12,6,28,PB1_d05.txt first 12 vertices,12,branch and bound,12,5.0699e-06,12,0.000604403,ok,0.000298,ok,0.000073
+50%,14,7,40,PB1_d05.txt first 14 vertices,16,branch and bound,16,6.90578e-06,16,0.000675882,ok,0.001074,ok,0.000162
+50%,16,8,46,PB1_d05.txt first 16 vertices,20,branch and bound,20,7.57338e-06,19,0.000735651,ok,0.004121,ok,0.000188
+50%,18,9,58,PB1_d05.txt first 18 vertices,24,branch and bound,24,9.9432e-06,23,0.000868246,ok,0.015248,ok,0.000397
+50%,20,10,80,PB1_d05.txt first 20 vertices,32,branch and bound,32,1.20117e-05,30,0.00111443,ok,0.056596,ok,0.000958
+50%,22,11,96,PB1_d05.txt first 22 vertices,37,branch and bound,37,1.36799e-05,34,0.00125113,ok,0.218396,ok,0.002412
+50%,24,12,120,PB1_d05.txt first 24 vertices,44,branch and bound,44,1.59783e-05,42,0.00155492,ok,0.845959,ok,0.007710
+50%,26,13,144,PB1_d05.txt first 26 vertices,52,branch and bound,50,1.81959e-05,48,0.00184694,ok,3.323319,ok,0.015462
+50%,28,14,175,PB1_d05.txt first 28 vertices,61,branch and bound,61,2.37265e-05,58,0.00224915,ok,12.956717,ok,0.042014
+50%,30,15,200,PB1_d05.txt first 30 vertices,69,branch and bound,69,2.37266e-05,63,0.00233727,ok,49.697854,ok,0.098010
+50%,32,16,231,PB1_d05.txt first 32 vertices,78,branch and bound,77,2.93292e-05,73,0.00316434,infeasible,,ok,0.382697
+50%,34,17,268,PB1_d05.txt first 34 vertices,91,branch and bound,91,3.68442e-05,85,0.0035664,skipped,,ok,0.487387
+50%,36,18,300,PB1_d05.txt first 36 vertices,100,branch and bound,99,3.74667e-05,91,0.00375113,skipped,,ok,1.481988
+50%,38,19,339,PB1_d05.txt first 38 vertices,113,branch and bound,111,4.49425e-05,100,0.00607616,skipped,,ok,2.824842
+50%,40,20,381,PB1_d05.txt,130,branch and bound,130,8.88833e-05,126,0.00615642,skipped,,ok,3.410569
+50%,42,21,426,ALEA1n80_d05_method2.txt first 42 vertices,138,branch and bound,136,5.36316e-05,128,0.00706498,skipped,,ok,26.342675
+50%,44,22,468,ALEA1n80_d05_method2.txt first 44 vertices,,,147,5.54109e-05,142,0.00724698,skipped,,infeasible,
+50%,46,23,518,ALEA1n80_d05_method2.txt first 46 vertices,,,168,6.15583e-05,161,0.00828587,skipped,,skipped,
+50%,48,24,560,ALEA1n80_d05_method2.txt first 48 vertices,,,181,7.56866e-05,174,0.0149123,skipped,,skipped,
+50%,50,25,603,ALEA1n80_d05_method2.txt first 50 vertices,,,194,7.045e-05,185,0.0108888,skipped,,skipped,
+50%,52,26,652,ALEA1n80_d05_method2.txt first 52 vertices,,,211,7.57559e-05,192,0.0164416,skipped,,skipped,
+50%,54,27,708,ALEA1n80_d05_method2.txt first 54 vertices,,,227,0.000174913,208,0.0143141,skipped,,skipped,
+50%,56,28,763,ALEA1n80_d05_method2.txt first 56 vertices,,,242,9.03859e-05,230,0.0167461,skipped,,skipped,
+50%,58,29,824,ALEA1n80_d05_method2.txt first 58 vertices,,,260,9.20875e-05,243,0.0178218,skipped,,skipped,
+50%,60,30,879,ALEA1n80_d05_method2.txt first 60 vertices,,,278,9.87866e-05,257,0.0184199,skipped,,skipped,
+50%,62,31,938,ALEA1n80_d05_method2.txt first 62 vertices,,,296,0.000101612,275,0.0202364,skipped,,skipped,
+50%,64,32,999,ALEA1n80_d05_method2.txt first 64 vertices,,,313,0.000115078,295,0.0264941,skipped,,skipped,
+50%,66,33,1067,ALEA1n80_d05_method2.txt first 66 vertices,,,336,0.000118837,313,0.0247658,skipped,,skipped,
+50%,68,34,1136,ALEA1n80_d05_method2.txt first 68 vertices,,,358,0.000128616,331,0.030254,skipped,,skipped,
+50%,70,35,1201,ALEA1n80_d05_method2.txt first 70 vertices,,,378,0.000140945,359,0.0310409,skipped,,skipped,
+50%,72,36,1268,ALEA1n80_d05_method2.txt first 72 vertices,,,398,0.000144405,363,0.042292,skipped,,skipped,
+50%,74,37,1328,ALEA1n80_d05_method2.txt first 74 vertices,,,417,0.000153692,383,0.0343113,skipped,,skipped,
+50%,76,38,1399,ALEA1n80_d05_method2.txt first 76 vertices,,,439,0.00015723,410,0.0378566,skipped,,skipped,
+50%,78,39,1471,ALEA1n80_d05_method2.txt first 78 vertices,,,460,0.000176781,432,0.039536,skipped,,skipped,
+50%,80,40,1556,ALEA1n80_d05_method2.txt,488,published (optima.csv),485,0.000182276,456,0.0693869,skipped,,skipped,
+50%,100,50,2417,ALEA1n100_d05_method2.txt,729,published (optima.csv),727,0.00032505,687,0.102204,skipped,,skipped,
+50%,120,60,3570,PB1_n120_d050.txt,1060,published (optima.csv),1056,0.000382258,991,0.173275,skipped,,skipped,
+50%,140,70,4865,PB1_n140_d050.txt,1424,published (optima.csv),1420,0.000527602,1355,0.579522,skipped,,skipped,
+50%,160,80,6360,PB1_n160_d050.txt,1879,published (optima.csv),1875,0.000718027,1807,0.456587,skipped,,skipped,
+75%,10,5,36,PB1_d075.txt first 10 vertices,10,branch and bound,10,5.13318e-06,10,0.000637432,not run,,ok,0.000024
+75%,12,6,54,PB1_d075.txt first 12 vertices,15,branch and bound,15,6.6324e-06,15,0.000804546,not run,,ok,0.000031
+75%,14,7,73,PB1_d075.txt first 14 vertices,21,branch and bound,21,8.45754e-06,20,0.000986093,not run,,ok,0.000036
+75%,16,8,90,PB1_d075.txt first 16 vertices,27,branch and bound,27,9.99348e-06,27,0.00112738,not run,,ok,0.000324
+75%,18,9,109,PB1_d075.txt first 18 vertices,34,branch and bound,34,1.22817e-05,33,0.00134949,not run,,ok,0.000492
+75%,20,10,137,PB1_d075.txt first 20 vertices,41,branch and bound,41,1.45266e-05,40,0.00159767,not run,,ok,0.002273
+75%,22,11,169,PB1_d075.txt first 22 vertices,50,branch and bound,50,1.72467e-05,48,0.00201517,not run,,ok,0.005652
+75%,24,12,205,PB1_d075.txt first 24 vertices,62,branch and bound,62,1.98491e-05,60,0.00252754,not run,,ok,0.004809
+75%,26,13,236,PB1_d075.txt first 26 vertices,71,branch and bound,71,2.77834e-05,68,0.00321322,not run,,ok,0.027015
+75%,28,14,280,PB1_d075.txt first 28 vertices,85,branch and bound,83,2.99658e-05,80,0.00404594,not run,,ok,0.021328
+75%,30,15,319,PB1_d075.txt first 30 vertices,96,branch and bound,95,2.89682e-05,89,0.00474147,not run,,ok,0.075392
+75%,32,16,361,PB1_d075.txt first 32 vertices,108,branch and bound,107,3.88275e-05,100,0.00553437,not run,,ok,0.260906
+75%,34,17,415,PB1_d075.txt first 34 vertices,123,branch and bound,123,4.21709e-05,114,0.00659379,not run,,ok,0.501445
+75%,36,18,467,PB1_d075.txt first 36 vertices,138,branch and bound,136,4.71567e-05,131,0.00757247,not run,,ok,0.978458
+75%,38,19,521,PB1_d075.txt first 38 vertices,153,branch and bound,151,5.37542e-05,144,0.00931344,not run,,ok,2.763160
+75%,40,20,577,PB1_d075.txt,168,branch and bound,166,5.87349e-05,158,0.00991573,not run,,ok,9.038794
+75%,42,21,652,ALEA1n80_d075_method2.txt first 42 vertices,,,186,6.298e-05,174,0.0123096,not run,,infeasible,
+75%,44,22,716,ALEA1n80_d075_method2.txt first 44 vertices,,,202,6.91058e-05,193,0.012947,not run,,skipped,
+75%,46,23,783,ALEA1n80_d075_method2.txt first 46 vertices,,,219,7.48116e-05,215,0.0150646,not run,,skipped,
+75%,48,24,852,ALEA1n80_d075_method2.txt first 48 vertices,,,240,7.99951e-05,234,0.0185128,not run,,skipped,
+75%,50,25,922,ALEA1n80_d075_method2.txt first 50 vertices,,,259,8.77092e-05,253,0.0205466,not run,,skipped,
+75%,52,26,992,ALEA1n80_d075_method2.txt first 52 vertices,,,279,9.24807e-05,270,0.0250851,not run,,skipped,
+75%,54,27,1064,ALEA1n80_d075_method2.txt first 54 vertices,,,301,0.0001023,290,0.0252044,not run,,skipped,
+75%,56,28,1148,ALEA1n80_d075_method2.txt first 56 vertices,,,327,0.000109764,313,0.032135,not run,,skipped,
+75%,58,29,1237,ALEA1n80_d075_method2.txt first 58 vertices,,,354,0.00011486,339,0.0348686,not run,,skipped,
+75%,60,30,1326,ALEA1n80_d075_method2.txt first 60 vertices,,,376,0.000121723,360,0.0351668,not run,,skipped,
+75%,62,31,1418,ALEA1n80_d075_method2.txt first 62 vertices,,,401,0.000135542,386,0.0420162,not run,,skipped,
+75%,64,32,1504,ALEA1n80_d075_method2.txt first 64 vertices,,,425,0.000139,409,0.0371972,not run,,skipped,
+75%,66,33,1597,ALEA1n80_d075_method2.txt first 66 vertices,,,447,0.000153627,436,0.040912,not run,,skipped,
+75%,68,34,1695,ALEA1n80_d075_method2.txt first 68 vertices,,,475,0.000161036,459,0.0519312,not run,,skipped,
+75%,70,35,1794,ALEA1n80_d075_method2.txt first 70 vertices,,,503,0.000219851,490,0.0869028,not run,,skipped,
+75%,72,36,1902,ALEA1n80_d075_method2.txt first 72 vertices,,,532,0.000177242,521,0.0580626,not run,,skipped,
+75%,74,37,2015,ALEA1n80_d075_method2.txt first 74 vertices,,,568,0.000191079,554,0.104836,not run,,skipped,
+75%,76,38,2118,ALEA1n80_d075_method2.txt first 76 vertices,,,596,0.000210317,581,0.0749385,not run,,skipped,
+75%,78,39,2246,ALEA1n80_d075_method2.txt first 78 vertices,,,632,0.000237484,617,0.103111,not run,,skipped,
+75%,80,40,2365,ALEA1n80_d075_method2.txt,671,published (optima.csv),665,0.000277766,648,0.0953203,not run,,skipped,
+75%,100,50,3665,ALEA1n100_d075_method2.txt,1029,published (optima.csv),1024,0.000354698,989,0.175755,not run,,skipped,
+75%,120,60,5355,PB1_n120_d075.txt,1478,published (optima.csv),1466,0.000501906,1431,0.388398,not run,,skipped,
+75%,140,70,7298,PB1_n140_d075.txt,2004,published (optima.csv),1993,0.000665946,1942,0.697368,not run,,skipped,
+75%,160,80,9540,PB1_n160_d075.txt,2592,published (optima.csv),2584,0.0011393,2527,1.49603,not run,,skipped,
