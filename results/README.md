@@ -1,0 +1,68 @@
+# Results Summary
+
+This file collects the main findings from every experiment so far. The details are in the two write-ups:
+
+- [`exact_experiments.md`](exact_experiments.md): brute force and branch and bound (`experiments/benchmark_exact.py`)
+- [`lp_experiments.md`](lp_experiments.md): LP relaxation + rounding versus greedy peeling (`experiments/benchmark_lp.py`)
+
+## Algorithms
+
+| Method | Type | Code | Where it was tested |
+|---|---|---|---|
+| Brute force (naive, incremental) | Exact | `dks/brute_force.py` | Subgraphs of benchmark graphs, n ≤ 32 |
+| Branch and bound | Exact | `dks/branch_and_bound.py` | Subgraphs of benchmark graphs, n ≤ 50 |
+| Greedy peeling | Heuristic | `greedy_peel` in `dks/branch_and_bound.py` | All 270 CNAM problems + 120 planted graphs |
+| LP + top-k rounding | LP-based approximation | `dks/lp.py` | All 270 CNAM problems + 120 planted graphs |
+| LP + randomized rounding (best of 50) | LP-based approximation | `dks/lp.py` | All 270 CNAM problems + 120 planted graphs |
+
+## Ground truth
+
+- **CNAM benchmark:** 90 graphs × 3 values of k = 270 problems, n = 40–160, densities 25/50/75%. The published optimal edge counts are in `Dataset/optima.csv`. They agree with branch and bound where both are available. The source doesn't publish the optimal vertex sets.
+- **Planted clique:** G(100, p) with a planted k-clique. The optimum is C(k, 2), and the planted vertices are known. p ∈ {0.05, 0.1, 0.25, 0.5}, k ∈ {5, …, 30}, 5 seeds each (120 graphs).
+
+## Key numbers
+
+### 1. Exact methods stop scaling around n ≈ 40–50 (k = n/2, 60 s limit)
+
+| Method | Largest n solved |
+|---|---|
+| Naive brute force | 26 |
+| Incremental brute force | 30 |
+| Branch and bound (25% / 50% / 75%) | 50 / 42 / 40 |
+
+None of them reaches the full benchmark sizes (n = 80–160).
+
+### 2. Greedy is near-optimal on CNAM; the LP is not
+
+| | LP + top-k | LP + randomized | Greedy |
+|---|---:|---:|---:|
+| Mean ratio to optimum (all 270) | 0.922 | 0.853 | **0.990** |
+| Range of group means (density × k) | 0.77–0.99 | 0.66–0.96 | 0.97–0.999 |
+| Worst single problem | 0.52 (14/27) | — | 0.90 (36/40) |
+| Problems solved exactly | 0 | — | 44 |
+| Problems within 1% of optimum | — | — | 186 |
+| Mean time at n = 160 | 2.0 s (LP solve) | — | 1.2 ms |
+
+- Greedy does better than LP + top-k on all 270 problems.
+- Every method does worst at k = n/4 and best at k = 3n/4.
+
+### 3. Why the LP fails on random graphs
+
+- On 255 of 270 CNAM problems, the LP returns x_v = k/n for every vertex. Its value is then just m·k/n, which is 1.15–3.3× the optimum.
+- With all x equal, top-k rounding just picks the k highest-degree vertices (the tie-break), and randomized rounding picks a uniformly random k-set.
+- Because the bound is so loose, rounded ÷ LP can't certify quality. For example it gives 0.30 where the true ratio is 0.88.
+
+### 4. Planted clique: when the LP works
+
+- **The LP is tight (LP value = C(k, 2)) when C(k, 2) > m·k/n, roughly k > p·n.** That holds in all 24 (p, k) groups. There the LP returns exactly the clique and proves it optimal.
+- **Elsewhere:** the LP gives the even-spread bound, and any recovery by top-k comes from the degree tie-break. For example, at p = 0.25 with k = 25–30, top-k recovers the clique but the LP is not tight.
+- **Greedy** finds an optimal set wherever the LP is tight, and also in most cases where it isn't (for example every k ≥ 20 at p = 0.5).
+- **The planted set isn't always the unique optimum.** At k = 5, greedy returned a different optimal 5-clique 7 times.
+
+## Not done yet (from `PROJECT_BRIEF.md`)
+
+- Adversarial example where greedy peeling fails
+- Local search after greedy or rounding
+- Exact integer program (needed only if CNAM vertex sets or larger exact runs are required)
+- Repeated runs / error bars for the exact-method timings
+- Real-world graphs (question for David)
