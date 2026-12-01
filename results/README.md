@@ -4,6 +4,7 @@ This file collects the main findings from every experiment so far. The details a
 
 - [`exact_experiments.md`](exact_experiments.md): brute force and branch and bound (`experiments/benchmark_exact.py`)
 - [`lp_experiments.md`](lp_experiments.md): LP relaxation + rounding versus greedy peeling (`experiments/benchmark_lp.py`)
+- [`scaling.md`](scaling.md): asymptotic runtime and quality as the input grows (`experiments/scaling.py`)
 
 ## Algorithms
 
@@ -79,6 +80,22 @@ At 50% density:
 - **Brute force** times out at n = 32.
 
 Greedy is the fastest method at every n and is also more accurate than the LP. The LP is only "fast" compared with the exact methods once n > 20.
+
+### 6. Asymptotic behaviour (see `scaling.md`)
+
+Fitted at k = n/2:
+
+| Method | Runtime growth | Theory |
+|---|---|---|
+| Brute force | ≈ 1.96ⁿ (constant 0.31 µs per subset) | Θ(C(n, n/2)) |
+| Branch and bound | ≈ 1.54ⁿ (time and search nodes alike) | Exponential |
+| Greedy peeling | ≈ n^2.2–2.4 (≈ m^1.1–1.2), measured up to n = 3,200 | Θ(n²) as implemented |
+| LP + top-k, interior point | ≈ n^2.8–3.4 (≈ m^1.4–1.7), measured up to n = 1,200 | Polynomial |
+| LP + top-k, simplex (default) | ≈ n^7.5 and steepening; 64 s at n = 300 | Exponential worst case |
+
+- **Solver choice:** interior point gives identical results on all 270 benchmark problems and is 6.4× faster in total. Use `solve_lp(..., method="highs-ipm")`.
+- **Quality:** every method's optimality gap shrinks with n (greedy about n^−0.3 to n^−0.7). Even a random k-set's gap shrinks, like about 1/√k, because random graphs have no dense core. Greedy's gap stays about 10× smaller than the LP's at every n.
+- **The LP bound gets worse with n:** LP value ÷ optimum rises toward n/k (4, 2, 1.33).
 
 ## Not done yet (from `PROJECT_BRIEF.md`)
 

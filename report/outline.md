@@ -40,6 +40,7 @@ Page budget: about 2 pages with 2 figures and 2 small tables. Approximate alloca
   - LP value ÷ optimum (how loose the bound is)
   - On planted graphs: LP tight, found an optimal set, recovered the planted set
   - Runtime
+  - Asymptotic growth: fitted exponents (polynomial methods) or growth per vertex (exact methods), compared with theory
 - **Environment:** pure Python; SciPy/HiGHS for the LP; 60 s limit for exact methods.
 
 ## 4. Results (~0.8 page)
@@ -63,7 +64,21 @@ Page budget: about 2 pages with 2 figures and 2 small tables. Approximate alloca
 - Break the table down by k: the gap is largest at k = n/4 and at 25% density, as the brief predicted, which Figure 1 (k = n/2 only) doesn't show.
 - (Optional, if space allows: `results/lp_benchmark_ratio.png` shows the same breakdown as a figure.)
 
-### 4.3 Why: the LP is uniform
+### 4.3 Asymptotic scaling (table; required by the project guideline)
+
+- Map how runtime and quality change as n grows, and fit growth rates (`results/scaling.md`). Random graphs G(n, p), k = n/2, n up to 3,200 for greedy and 1,200 for the LP.
+- **Table:** fitted growth against theory.
+  - Brute force: 1.96ⁿ, against Θ(C(n, n/2)), with a constant 0.31 µs per subset.
+  - Branch and bound: 1.54ⁿ.
+  - Greedy: n^2.2–2.4, against Θ(n²) as implemented.
+  - LP with interior point: about n³.
+  - LP with simplex: n^7.5 and steepening.
+- Point 1: the four methods fall into three classes. Exponential (the exact methods), steep polynomial (the LP), and near-quadratic (greedy, linear in m).
+- Point 2: the solver matters. The default simplex is about 90× slower than interior point at n = 300, with identical results on all 270 problems.
+- Point 3, quality: every gap shrinks with n, even a random k-set's (about 1/√k, because random graphs have no dense core). So the benchmark gets easier as n grows. Greedy's gap stays about 10× smaller than the LP's at every n. The LP bound gets worse, approaching n/k.
+- (Optional figure if space allows: `results/scaling_runtime.png`, log–log runtime with fitted exponents.)
+
+### 4.4 Why: the LP is uniform
 
 - The LP solution is x = k/n on 255 of 270 problems, with value m·k/n, 1.15–3.3× the optimum.
 - Consequences:
@@ -71,7 +86,7 @@ Page budget: about 2 pages with 2 figures and 2 small tables. Approximate alloca
   - Randomized rounding reduces to a random k-set.
   - Rounded ÷ LP is useless as a certificate (0.30 versus a true ratio of 0.88).
 
-### 4.4 When the LP works: planted cliques (Figure 2)
+### 4.5 When the LP works: planted cliques (Figure 2)
 
 - **Figure 2:** `results/lp_benchmark_planted.png`, LP tightness and optimal sets found, one panel per p.
 - The LP is tight exactly when C(k, 2) > m·k/n (k ≳ p·n), in all 24 groups. There it returns the clique and certifies optimality.

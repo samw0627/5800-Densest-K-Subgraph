@@ -46,7 +46,14 @@ class LPResult:
         return len(np.unique(np.round(self.x / TOL).astype(np.int64)))
 
 
-def solve_lp(g: Graph, k: int) -> LPResult:
+def solve_lp(g: Graph, k: int, method: str = "highs") -> LPResult:
+    """Solve the LP relaxation.
+
+    ``method`` is passed to ``scipy.optimize.linprog``: "highs" (default; picks dual
+    simplex on these LPs), "highs-ds" (dual simplex) or "highs-ipm" (interior point
+    with crossover to a vertex solution). On DkS LPs the simplex is far slower as
+    the graph grows; see results/scaling.md.
+    """
     if not 0 <= k <= g.n:
         raise ValueError(f"k must be in [0, {g.n}], got {k}")
     n, m = g.n, g.m
@@ -67,7 +74,7 @@ def solve_lp(g: Graph, k: int) -> LPResult:
     b_eq = np.array([float(k)])
 
     t0 = time.perf_counter()
-    res = linprog(c, A_ub=A_ub, b_ub=b_ub, A_eq=A_eq, b_eq=b_eq, bounds=(0, 1), method="highs")
+    res = linprog(c, A_ub=A_ub, b_ub=b_ub, A_eq=A_eq, b_eq=b_eq, bounds=(0, 1), method=method)
     seconds = time.perf_counter() - t0
     if res.status != 0:
         raise RuntimeError(f"LP solve failed: {res.message}")

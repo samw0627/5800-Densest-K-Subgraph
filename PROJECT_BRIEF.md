@@ -62,7 +62,7 @@ A small hand-built graph where greedy peeling fails: a dense cluster of moderate
 ## Metrics
 
 - **Approximation ratio:** edges found ÷ optimal edges.
-- **Runtime** as n and k grow.
+- **Runtime** as n and k grow, with fitted asymptotic growth rates (exponent of n, or growth per vertex for exact methods) compared against theory, as the project guideline requires.
 - **Recovery rate** (planted graphs): fraction of trials where the algorithm returns the planted clique. Also the fraction where it returns *any* optimal k-set.
 - **LP bound quality:** LP value ÷ optimum, and whether the LP is tight (LP value = optimum, which certifies optimality).
 
@@ -73,6 +73,7 @@ A small hand-built graph where greedy peeling fails: a dense cluster of moderate
 | 1 | Ratio to optimum on all benchmark instances, by size, density and k | Done | `experiments/benchmark_lp.py` → `results/lp_benchmark_ratio.png` |
 | 2 | Planted-clique sweep: recovery, optimal sets and LP tightness across k and p | Done | `results/lp_benchmark_planted.png`. Finding: the LP is tight exactly when C(k, 2) > m·k/n (roughly k > p·n). |
 | 3 | Runtime scaling, including brute force on small graphs | Done | `experiments/benchmark_exact.py` → `results/exact_benchmark_*.png`. LP and greedy times are in the LP CSVs. |
+| 3b | Asymptotic scaling: fitted runtime growth (n up to 3,200) and quality trend vs n, compared with theory | Done | `experiments/scaling.py` → `results/scaling.md`, `scaling_runtime.png`, `scaling_quality.png`. Exact methods ≈ 1.96ⁿ / 1.54ⁿ; greedy ≈ n^2.3; LP ≈ n³ with interior point, n^7.5 with simplex. |
 | 4 | (Optional) Adversarial example illustrating greedy's failure mode | Not started | — |
 
 ## Phases
