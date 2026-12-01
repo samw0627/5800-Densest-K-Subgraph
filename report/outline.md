@@ -40,10 +40,19 @@ Draft paragraph:
 > *We use two sources of ground truth. Our main test set is the CNAM k-cluster benchmark (Billionnet et al.): 90 random graphs with n = 40–160 and edge density 25%, 50% or 75%, each paired with k ∈ {n/4, n/2, 3n/4} for 270 problems. Its published optimal values agree with our branch and bound wherever the latter finishes. These graphs contain no planted dense subgraph, so the optimum is only slightly denser than the graph overall. To test recovery of hidden structure, we also generate G(100, p) graphs with a planted k-clique (p = 0.05–0.5, k = 5–30, 5 seeds), whose optimum is C(k, 2) by construction. Exact methods are timed at k = n/2 on induced subgraphs of benchmark graphs (the first n vertices), n = 10–50. Greedy and the LP are timed on G(n, p) graphs up to n = 3,200 and n = 1,200, where no optimum is needed.*
 
 - **Metrics:**
-  - Ratio to optimum, or gap = 1 − ratio
-  - LP value ÷ optimum
-  - Runtime, with fitted growth: t ≈ c·n^a for polynomial methods, t ≈ c·gⁿ for exact methods
-  - On planted graphs: LP tight, optimal set found
+
+  | Metric | What it measures | Algorithms |
+  |---|---|---|
+  | Ratio to optimum (edges found ÷ optimal edges) | Solution quality against the known optimum | Greedy, LP + top-k, LP + randomized (exact methods are 1 by definition and are used to verify the optima) |
+  | Optimality gap vs n (1 − ratio, fitted as ∝ n^a) | How solution quality changes as the input grows | Greedy, LP + top-k; a random k-set as a reference baseline |
+  | LP value ÷ optimum | How loose the LP's upper bound is, and how that changes with n (limit n/k) | LP relaxation |
+  | Uniform LP solution (every x_v = k/n) | Whether the LP solution carries any information for rounding to use | LP relaxation |
+  | Runtime (seconds) | Speed at a given input size | All: brute force, branch and bound, greedy, LP (interior point and simplex) |
+  | Fitted runtime growth | Asymptotic runtime: t ≈ c·n^a for polynomial methods, t ≈ c·gⁿ for exact methods, compared with theory | n^a: greedy, LP. gⁿ: brute force, branch and bound |
+  | Time per subset / search nodes | Whether runtime is explained by the size of the search | Brute force (per subset), branch and bound (nodes) |
+  | LP tight (LP value = optimum), planted graphs | Whether the LP finds the optimum and proves it optimal | LP relaxation |
+  | Optimal set found, planted graphs | Success when the planted clique may not be the only optimum | Greedy, LP + top-k |
+
 - **Environment:** pure Python; SciPy/HiGHS for the LP; 60 s limit for exact methods; median of 3 graphs per point in the scaling sweep.
 
 ## 4. Results (~0.8 page)
