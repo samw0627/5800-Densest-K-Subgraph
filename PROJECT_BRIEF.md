@@ -96,5 +96,5 @@ A small hand-built graph where greedy peeling fails: a dense cluster of moderate
 Resolved:
 
 - **Third algorithm:** LP relaxation + rounding.
-- **Main figure:** `results/compare_benchmark.png` (exact, greedy and LP on the same graphs) is Figure 1 of the report.
+- **Figures:** Figure 1 is `results/scaling_runtime.png` (asymptotic runtime), Figure 2 is `results/scaling_quality.png` (quality as n grows). The planted-clique results are text only; `compare_benchmark.png` is not used in the report.
 - **Language:** Python. Pruning (branch and bound) took exact search from n ≈ 30 to n ≈ 50 without needing a faster language.
