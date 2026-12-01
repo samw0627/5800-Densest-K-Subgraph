@@ -89,9 +89,9 @@ Fitted at k = n/2:
 |---|---|---|
 | Brute force | ≈ 1.96ⁿ (constant 0.31 µs per subset) | Θ(C(n, n/2)) |
 | Branch and bound | ≈ 1.54ⁿ (time and search nodes alike) | Exponential |
-| Greedy peeling | ≈ n^2.2–2.4 (≈ m^1.1–1.2), measured up to n = 3,200 | Θ(n²) as implemented |
-| LP + top-k, interior point | ≈ n^2.8–3.4 (≈ m^1.4–1.7), measured up to n = 1,200 | Polynomial |
-| LP + top-k, simplex (default) | ≈ n^7.5 and steepening; 64 s at n = 300 | Exponential worst case |
+| Greedy peeling | ≈ n^2.2–2.4 (≈ m^1.1–1.2), measured n = 10 to 3,200 | Θ(n²) as implemented |
+| LP + top-k, interior point | ≈ n^2.8–3.3 (≈ m^1.4–1.6), measured up to n = 1,200 | Polynomial |
+| LP + top-k, simplex (default) | ≈ n^7.5 and steepening; 62 s at n = 300 | Exponential worst case |
 
 - **Solver choice:** interior point gives identical results on all 270 benchmark problems and is 6.4× faster in total. Use `solve_lp(..., method="highs-ipm")`.
 - **Quality:** every method's optimality gap shrinks with n (greedy about n^−0.3 to n^−0.7). Even a random k-set's gap shrinks, like about 1/√k, because random graphs have no dense core. Greedy's gap stays about 10× smaller than the LP's at every n.

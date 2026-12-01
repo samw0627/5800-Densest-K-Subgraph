@@ -1,15 +1,15 @@
 """Infer how runtime and solution quality scale with input size.
 
 Runtime (new measurements, G(n, p) random graphs, k = n/2, 3 seeds, median time)
-    greedy        n = 50 … 3200,   p ∈ {0.25, 0.5, 0.75}
-    LP, IPM       n = 50 … 800+    (HiGHS interior point + crossover, top-k rounding)
-    LP, simplex   n = 50 … 300     (HiGHS default = dual simplex; p = 0.5 only, it gets slow fast)
+    greedy        n = 10 … 3200,   p ∈ {0.25, 0.5, 0.75}
+    LP, IPM       n = 10 … 1200    (HiGHS interior point + crossover, top-k rounding)
+    LP, simplex   n = 10 … 300     (HiGHS default = dual simplex; p = 0.5 only, it gets slow fast)
     A method stops growing n at a density once one solve exceeds --limit seconds.
 Runtime (reused from results/exact_benchmark.csv, k = n/2)
     brute force (incremental) and branch and bound
 
 Fits
-    polynomial methods:  t ≈ c·n^a  and  t ≈ c·m^b   (least squares in log–log, large-n points only)
+    polynomial methods:  t ≈ c·n^a  and  t ≈ c·m^b   (least squares in log–log, n ≥ FIT_MIN_N only)
     exact methods:       t ≈ c·g^n   (g = growth factor per added vertex, points with t ≥ 1 ms)
     brute force is also checked against Θ(C(n, k)): seconds per subset should stay constant.
 
@@ -56,14 +56,16 @@ CNAM_CSV = RESULTS / "lp_benchmark_cnam.csv"
 PS = (0.25, 0.5, 0.75)
 SEEDS = (0, 1, 2)
 SIZES = {
-    "greedy": (50, 100, 200, 400, 800, 1600, 3200),
-    "lp_ipm": (50, 100, 200, 300, 400, 600, 800, 1200),
-    "lp_simplex": (50, 100, 150, 200, 250, 300),
+    "greedy": (10, 20, 30, 50, 100, 200, 400, 800, 1600, 3200),
+    "lp_ipm": (10, 20, 30, 50, 100, 200, 300, 400, 600, 800, 1200),
+    "lp_simplex": (10, 20, 30, 50, 100, 150, 200, 250, 300),
 }
+# Fits use only n ≥ this, so fixed overheads at small n don't distort the exponent.
+FIT_MIN_N = {"greedy": 400, "lp_ipm": 300, "lp_simplex": 150}
 SIMPLEX_PS = (0.5,)
 
 
-def timed(fn, min_total: float = 0.2, max_runs: int = 20) -> float:
+def timed(fn, min_total: float = 0.2, max_runs: int = 1000) -> float:
     runs, total = 0, 0.0
     while True:
         t0 = time.perf_counter()
@@ -78,8 +80,8 @@ def run_method(method: str, g, k: int) -> float:
     if method == "greedy":
         return timed(lambda: greedy_peel(g, k))
     solver = "highs-ipm" if method == "lp_ipm" else "highs-ds"
-    # LP solves are slow enough that a single run is accurate; include rounding.
-    return timed(lambda: top_k_round(g, solve_lp(g, k, method=solver).x, k), min_total=0.0, max_runs=1)
+    # Includes rounding. Slow solves (> 0.2 s) run once; fast ones are repeated and averaged.
+    return timed(lambda: top_k_round(g, solve_lp(g, k, method=solver).x, k))
 
 
 def sweep(limit: float, quick: bool) -> list[dict]:
@@ -126,14 +128,14 @@ def read_csv(path: Path) -> list[dict]:
 
 
 def poly_fits(rows: list[dict]) -> dict:
-    """Exponent of n and of m, fitted on the upper half of each series' n range."""
+    """Exponent of n and of m, fitted on n ≥ FIT_MIN_N[method]."""
     out = {}
     series = defaultdict(list)
     for r in rows:
         series[(r["method"], float(r["p"]))].append((int(r["n"]), int(r["m"]), float(r["seconds"])))
     for key, pts in series.items():
         pts.sort()
-        big = pts[len(pts) // 2 - (1 if len(pts) % 2 == 0 else 0):] if len(pts) >= 4 else pts
+        big = [x for x in pts if x[0] >= FIT_MIN_N[key[0]]]
         an, r2n = slope([log10(n) for n, _, _ in big], [log10(t) for _, _, t in big])
         am, r2m = slope([log10(m) for _, m, _ in big], [log10(t) for _, _, t in big])
         out[key] = {"a_n": an, "r2_n": r2n, "a_m": am, "r2_m": r2m,
@@ -182,7 +184,7 @@ def quality_by_n() -> dict:
 
 def analyse(rows: list[dict]) -> tuple[dict, dict, dict]:
     pf, ef, q = poly_fits(rows), exact_fits(), quality_by_n()
-    print("\nPolynomial fits  t ≈ c·n^a, t ≈ c·m^b  (upper half of n range, median of 3 seeds)")
+    print("\nPolynomial fits  t ≈ c·n^a, t ≈ c·m^b  (n ≥ FIT_MIN_N, median of 3 seeds)")
     print(f"{'method':11s} {'p':>5} {'n range':>11} {'a (n)':>7} {'R²':>6} {'b (m)':>7} {'R²':>6}")
     for (method, p), f in sorted(pf.items()):
         print(f"{method:11s} {p:>5} {f['n_range'][0]:>5}-{f['n_range'][1]:<5} {f['a_n']:7.2f} {f['r2_n']:6.3f} "
