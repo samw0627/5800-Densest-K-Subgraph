@@ -3,7 +3,7 @@ import networkx as nx
 import numpy as np
 
 # Locate dataset folder relative to this script
-DATASET_DIR = Path(__file__).resolve().parent.parent / "dataset"
+DATASET_DIR = Path(__file__).resolve().parent.parent / "Dataset"
 
 def list_datasets():
     """Return a sorted list of dataset filenames."""

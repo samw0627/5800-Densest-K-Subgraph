@@ -1,5 +1,6 @@
 import numpy as np
 from scipy.optimize import linprog
+from scipy.sparse import coo_matrix
 
 
 def linear_solver(M: np.ndarray, k: int, integer: bool=False) -> np.ndarray:
@@ -20,17 +21,14 @@ def linear_solver(M: np.ndarray, k: int, integer: bool=False) -> np.ndarray:
     A_eq[0, :n] = 1
     b_eq = np.array([k])
 
-    # Inequality constraints
-    A_ub = np.zeros((2 * m, n + m))
+    # Inequality constraints: rows 2e and 2e+1 are y_e - x_u <= 0 and y_e - x_v <= 0.
+    # Sparse (4 nonzeros per edge); a dense matrix is ~1.5 GB at n = 160, density 0.75.
+    e_idx = np.arange(m)
+    rows = np.concatenate([2 * e_idx, 2 * e_idx, 2 * e_idx + 1, 2 * e_idx + 1])
+    cols = np.concatenate([n + e_idx, edges[:, 0], n + e_idx, edges[:, 1]])
+    vals = np.concatenate([np.ones(m), -np.ones(m), np.ones(m), -np.ones(m)])
+    A_ub = coo_matrix((vals, (rows, cols)), shape=(2 * m, n + m)).tocsr()
     b_ub = np.zeros(2 * m)
-
-    for e, (u, v) in enumerate(edges):
-
-        A_ub[2 * e, n + e] = 1
-        A_ub[2 * e, u] = -1
-
-        A_ub[2 * e + 1, n + e] = 1
-        A_ub[2 * e + 1, v] = -1
 
     bounds = [(0, 1)] * (n + m)
 

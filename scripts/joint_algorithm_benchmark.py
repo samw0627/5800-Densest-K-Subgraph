@@ -14,7 +14,7 @@ def main(filename, k):
         ("Brute Force", brute_force_am),
         ("Greedy Peeling", greedy_peeling_am),
         ("ILP", ilp_am),
-        ("LP Top K", lp_top_k_am)
+        ("LP Top K", lp_top_k_am),
         ("LP Randomized Rounding", lp_randomized_rounding_am)
     ]
 
