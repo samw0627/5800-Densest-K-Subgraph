@@ -2,10 +2,11 @@
 name = "dks"
 version = "0.1.0"
 requires-python = ">=3.10"
-dependencies = ["numpy", "scipy>=1.9"]
+dependencies = ["numpy", "scipy>=1.9", "networkx"]
 
 [project.optional-dependencies]
 plots = ["matplotlib"]
+test = ["pytest"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

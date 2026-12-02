@@ -1,0 +1,6 @@
+# Runtime + test dependencies. Install with: python3 -m pip install -r requirements.txt
+numpy
+scipy>=1.9
+networkx
+matplotlib
+pytest

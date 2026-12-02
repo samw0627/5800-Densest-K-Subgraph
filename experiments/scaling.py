@@ -136,6 +136,10 @@ def poly_fits(rows: list[dict]) -> dict:
     for key, pts in series.items():
         pts.sort()
         big = [x for x in pts if x[0] >= FIT_MIN_N[key[0]]]
+        if len(big) < 2:  # --quick sweeps stop below the fit window; fit what there is
+            big = pts
+        if len(big) < 2:
+            continue
         an, r2n = slope([log10(n) for n, _, _ in big], [log10(t) for _, _, t in big])
         am, r2m = slope([log10(m) for _, m, _ in big], [log10(t) for _, _, t in big])
         out[key] = {"a_n": an, "r2_n": r2n, "a_m": am, "r2_m": r2m,
