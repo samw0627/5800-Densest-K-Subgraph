@@ -1,5 +1,6 @@
 from pathlib import Path
 import networkx as nx
+import numpy as np
 
 # Locate dataset folder relative to this script
 DATASET_DIR = Path(__file__).resolve().parent.parent / "dataset"
@@ -13,7 +14,7 @@ def list_datasets():
     )
 
 
-def load_graph(filename):
+def load_graph_nx(filename):
     """Load one dataset file as a NetworkX graph."""
     filepath = DATASET_DIR / filename
 
@@ -36,6 +37,34 @@ def load_graph(filename):
         )
 
     return G
+
+def load_graph_am(filename):
+    """Load one dataset file as adjacency matrix."""
+    filepath = DATASET_DIR / filename
+
+    with filepath.open("r") as f:
+        n, m = map(int, f.readline().split())
+
+        M = np.zeros((n, n), dtype=np.int8)
+
+        for line in f:
+            if not line.strip():
+                continue
+
+            u, v, _ = line.split()
+
+            u = int(u) - 1
+            v = int(v) - 1
+
+            M[u, v] = 1
+            M[v, u] = 1
+
+    if M.sum() // 2 != m:
+        raise ValueError(
+            f"Expected {m} edges, got {M.sum() // 2}"
+        )
+
+    return M
 
 
 if __name__ == "__main__":
