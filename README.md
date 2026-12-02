@@ -141,11 +141,8 @@ Each script also takes `--plot-only` (redraw figures from the saved CSVs). `benc
 - Communication on Discord.
 - GitHub: `main` stays stable. Work on your own branch, run `./run_tests.sh` before pushing, and tell the group before merging into `main`.
 
-## Open questions
-
-- Ask David whether he recommends additional datasets, especially real-world graphs.
+## Possible To-Dos.
 - Build the adversarial example? It would show greedy's O(n/k) worst case, which the benchmarks never trigger.
-- Add local search as a fourth method? Greedy is already at 0.99 on the benchmarks, so the gain may be small.
 - Use `algorithms/ilp.py` to get optimal vertex sets for the CNAM problems?
 
 Resolved:
