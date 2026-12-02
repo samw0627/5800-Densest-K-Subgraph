@@ -1,8 +1,10 @@
-import time
-
 from scripts.read_dataset import load_graph_am
 from algorithms.greedy_peeling import greedy_peeling_am
+import time
 
+
+filename = "PB1_d05.txt"
+k = 8
 
 def run_greedy_peeling_algorithm(filename, k):
     M = load_graph_am(filename)
@@ -23,4 +25,4 @@ def run_greedy_peeling_algorithm(filename, k):
 
 
 if __name__ == "__main__":
-    run_greedy_peeling_algorithm("PB1_d05.txt", 8)
+    run_greedy_peeling_algorithm(filename=filename, k=k)

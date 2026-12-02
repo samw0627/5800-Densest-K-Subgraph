@@ -1,16 +1,15 @@
 import time
-
 from scripts.read_dataset import load_graph_am
-from algorithms.lp import lp_relaxation_am
+from algorithms.ilp import ilp_am
 
+filename = "PB1_d05.txt"
+k = 7
 
 def run_lp_algorithm(filename, k):
     M = load_graph_am(filename)
 
     start = time.perf_counter()
-
-    nodes, edge_count = lp_relaxation_am(M, k)
-
+    nodes, edge_count = ilp_am(M, k)
     end = time.perf_counter()
 
     print(f"Dataset: {filename}")
@@ -23,4 +22,4 @@ def run_lp_algorithm(filename, k):
 
 
 if __name__ == "__main__":
-    run_lp_algorithm("PB1_d05.txt", 8)
+    run_lp_algorithm(filename=filename, k=k)

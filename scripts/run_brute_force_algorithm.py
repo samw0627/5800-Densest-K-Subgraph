@@ -3,6 +3,9 @@ from algorithms.brute_force import brute_force_am
 import time
 
 
+filename = "PB1_d05.txt"
+k = 7
+
 def run_brute_force_algorithm(filename, k):
     M = load_graph_am(filename)
 
@@ -21,4 +24,4 @@ def run_brute_force_algorithm(filename, k):
     print(f"Execution time: {end - start:.8f} seconds")
 
 if __name__ == "__main__":
-    run_brute_force_algorithm("PB1_d05.txt",  8)
+    run_brute_force_algorithm(filename=filename, k=k)
