@@ -97,7 +97,7 @@ Fitted at k = n/2:
 - **Quality:** every method's optimality gap shrinks with n (greedy about n^−0.3 to n^−0.7). Even a random k-set's gap shrinks, like about 1/√k, because random graphs have no dense core. Greedy's gap stays about 10× smaller than the LP's at every n.
 - **The LP bound gets worse with n:** LP value ÷ optimum rises toward n/k (4, 2, 1.33).
 
-## Not done yet (from `PROJECT_BRIEF.md`)
+## Not done yet (from the top-level `README.md`)
 
 - Adversarial example where greedy peeling fails
 - Local search after greedy or rounding

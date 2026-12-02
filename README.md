@@ -114,7 +114,7 @@ The full metrics table (what each measures, for which algorithms) is in [`report
 |---|---|---|---|
 | 1 | Ratio to optimum on all benchmark instances, by size, density and k | Done | `experiments/benchmark_lp.py` → `results/lp_benchmark_cnam.csv`, `lp_benchmark_ratio.png` |
 | 2 | Planted-clique sweep: recovery, optimal sets and LP tightness across k and p | Done | `experiments/benchmark_lp.py` → `results/lp_benchmark_planted.{csv,png}`. Finding: the LP is tight exactly when C(k, 2) > m·k/n (roughly k > p·n). |
-| 3 | Runtime of the exact methods on small graphs | Done | `experiments/benchmark_exact.py` → `results/exact_benchmark.{csv,png}` |
+| 3 | Runtime of the exact methods on small graphs | Done | `experiments/benchmark_exact.py` → `results/exact_benchmark.csv`, `exact_benchmark_runtime.png`, `exact_benchmark_bnb_density.png` |
 | 3b | Asymptotic scaling: fitted runtime growth (n up to 3,200) and quality trend vs n, compared with theory | Done | `experiments/scaling.py` → `results/scaling.md`, `scaling_runtime.png` (Figure 1), `scaling_quality.png` (Figure 2) |
 | 4 | (Optional) Adversarial example illustrating greedy's failure mode | Not started | — |
 
