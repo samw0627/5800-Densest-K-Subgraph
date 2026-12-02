@@ -7,6 +7,7 @@
 Page budget: about 2 pages with 2 figures and 1–2 small tables. Approximate allocations are given per section.
 
 **Figures:**
+
 - **Figure 1:** `results/scaling_runtime.png`, runtime against n (log–log) for all methods, with fitted growth rates.
 - **Figure 2:** `results/scaling_quality.png`, optimality gap against n, and the LP bound against n.
 
@@ -40,7 +41,6 @@ Draft paragraph:
 > *We use two sources of ground truth. Our main test set is the CNAM k-cluster benchmark (Billionnet et al.): 90 random graphs with n = 40–160 and edge density 25%, 50% or 75%, each paired with k ∈ {n/4, n/2, 3n/4} for 270 problems. Its published optimal values agree with our branch and bound wherever the latter finishes. These graphs contain no planted dense subgraph, so the optimum is only slightly denser than the graph overall. To test recovery of hidden structure, we also generate G(100, p) graphs with a planted k-clique (p = 0.05–0.5, k = 5–30, 5 seeds), whose optimum is C(k, 2) by construction. Exact methods are timed at k = n/2 on induced subgraphs of benchmark graphs (the first n vertices), n = 10–50. Greedy and the LP are timed on G(n, p) graphs up to n = 3,200 and n = 1,200, where no optimum is needed.*
 
 - **Metrics:**
-
   | Metric | What it measures | Algorithms |
   |---|---|---|
   | Ratio to optimum (edges found ÷ optimal edges) | Solution quality against the known optimum | Greedy, LP + top-k, LP + randomized (exact methods are 1 by definition and are used to verify the optima) |
@@ -52,7 +52,6 @@ Draft paragraph:
   | Time per subset / search nodes | Whether runtime is explained by the size of the search | Brute force (per subset), branch and bound (nodes) |
   | LP tight (LP value = optimum), planted graphs | Whether the LP finds the optimum and proves it optimal | LP relaxation |
   | Optimal set found, planted graphs | Success when the planted clique may not be the only optimum | Greedy, LP + top-k |
-
 - **Environment:** pure Python; SciPy/HiGHS for the LP; 60 s limit for exact methods; median of 3 graphs per point in the scaling sweep.
 
 ## 4. Results (~0.8 page)
@@ -61,7 +60,6 @@ Draft paragraph:
 
 - **Figure 1:** `results/scaling_runtime.png`, G(n, 0.5), k = n/2, log–log, every method from n = 10.
 - **Table: fitted growth against theory**
-
   | Method | Measured | Theory |
   |---|---|---|
   | Brute force | ≈ 1.96ⁿ; constant 0.31 µs per subset | Θ(C(n, n/2)) ≈ 2ⁿ/√n |
@@ -69,7 +67,6 @@ Draft paragraph:
   | Greedy | ≈ n^2.2–2.4 (≈ m^1.1–1.2) | Θ(n²) as implemented |
   | LP, interior point | ≈ n^2.8–3.3 | Polynomial |
   | LP, simplex (default) | ≈ n^7.5 and steepening | Exponential worst case |
-
 - **Point 1: three classes.** Exponential (the exact methods, 60 s limit reached at n = 30 for brute force and n = 40–50 for branch and bound), steep polynomial (the LP), and near-quadratic (greedy).
 - **Point 2: pruning changes the base, not the class.** Branch and bound turns +10 vertices from about 800× slower into about 76× slower. It's still exponential.
 - **Point 3: the solver matters.** Simplex takes 62 s at n = 300 where interior point takes 0.70 s, with identical results on all 270 problems.
